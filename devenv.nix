@@ -178,7 +178,8 @@
                 + "--exclude='.*ticketmaster.com.*' "
                 + "--exclude='.*hyprland.org.*' "
                 + "--exclude='.*jhauschildt.com.*' "
-                + "--exclude='.*.gitlab.io.*' ";
+                + "--exclude='.*.gitlab.io.*' "
+                + "--exclude='http:\/\/unix\/' ";
             };
             pre-commit-hook-ensure-sops.enable = !config.container.isBuilding;
             trufflehog.enable = !config.container.isBuilding;
