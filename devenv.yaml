@@ -1,12 +1,16 @@
 # yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
+require_version: ">=2.5.0"
 inputs:
-  # TODO: Temporarily pin to a local dummy flake until devenv supports importing remote devenv.yaml.
-  # This (hopefully) allows other devenvs to import this as a flake and share the same pinned inputs
-  # while keeping devenv.lock and flake.lock in sync in this repo.
-  self-flake:
-    url: path:.
   nixpkgs:
-    follows: self-flake/nixpkgs
+    url: github:cachix/devenv-nixpkgs/rolling
   git-hooks:
-    follows: self-flake/git-hooks
+    url: github:cachix/git-hooks.nix
+    inputs:
+      nixpkgs:
+        follows: nixpkgs
+  rust-overlay:
+    url: github:oxalica/rust-overlay
+    inputs:
+      nixpkgs:
+        follows: nixpkgs
 profile: base
