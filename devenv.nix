@@ -95,6 +95,7 @@
         devcontainer.enable = true;
 
         delta.enable = true;
+        mergiraf.enable = true;
 
         packages = [
           pkgs.github-cli
