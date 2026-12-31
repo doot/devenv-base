@@ -1,13 +1,15 @@
 {
-  # TODO:: This flake is only needed until devenv supports consuming remote devenv.yaml inputs.
-  # Until then, this duplicates the inputs from devenv.yaml in this so that devenv configurations
-  # that import this one can all use the same pinned nixpkgs and git-hooks versions.
-  description = "Shared devenv base configuration";
+  description = "Shared development environment inputs";
 
   inputs = {
     nixpkgs.url = "github:cachix/devenv-nixpkgs/rolling";
+    devenv.url = "github:cachix/devenv?dir=src/modules";
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

@@ -3,11 +3,11 @@
     "devenv": {
       "locked": {
         "dir": "src/modules",
-        "lastModified": 1798494084,
-        "narHash": "sha256-RJXFDkp8G9X9NIsqso/xU2mO8gRvty4N4FDDK/fg1f8=",
+        "lastModified": 1798640119,
+        "narHash": "sha256-Xc/Fg8czK3n5pi8j2/1BFevcq7QFnzh6EIM45sRp2Es=",
         "owner": "cachix",
         "repo": "devenv",
-        "rev": "ab309ab888fadaf674f89aab418740a11a2b6123",
+        "rev": "f1c52ba49db3ad0eb9d8005912b506da4ce61fd6",
         "type": "github"
       },
       "original": {
@@ -16,6 +16,23 @@
         "repo": "devenv",
         "type": "github"
       }
+    },
+    "devenv-base": {
+      "inputs": {
+        "devenv": "devenv",
+        "git-hooks": "git-hooks",
+        "nixpkgs": "nixpkgs",
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "path": ".",
+        "type": "path"
+      },
+      "original": {
+        "path": ".",
+        "type": "path"
+      },
+      "parent": []
     },
     "flake-compat": {
       "flake": false,
@@ -37,7 +54,7 @@
       "inputs": {
         "flake-compat": "flake-compat",
         "nixpkgs": [
-          "self-flake",
+          "devenv-base",
           "nixpkgs"
         ]
       },
@@ -93,32 +110,45 @@
     },
     "root": {
       "inputs": {
-        "devenv": "devenv",
+        "devenv": [
+          "devenv-base",
+          "devenv"
+        ],
+        "devenv-base": "devenv-base",
         "git-hooks": [
-          "self-flake",
+          "devenv-base",
           "git-hooks"
         ],
         "nixpkgs": [
-          "self-flake",
+          "devenv-base",
           "nixpkgs"
         ],
-        "self-flake": "self-flake"
+        "rust-overlay": [
+          "devenv-base",
+          "rust-overlay"
+        ]
       }
     },
-    "self-flake": {
+    "rust-overlay": {
       "inputs": {
-        "git-hooks": "git-hooks",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": [
+          "devenv-base",
+          "nixpkgs"
+        ]
       },
       "locked": {
-        "path": ".",
-        "type": "path"
+        "lastModified": 1798708126,
+        "narHash": "sha256-sT3h7y+LNJZb9RojEr6/eHUKUxtVo3RShpQ3IQosz60=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "a1f0647af3cee99ebb5588c72b326ec46437bd9f",
+        "type": "github"
       },
       "original": {
-        "path": ".",
-        "type": "path"
-      },
-      "parent": []
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
     }
   },
   "root": "root",
