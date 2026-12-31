@@ -11,14 +11,18 @@ require_version: ">=2.5.0"
 inputs:
   devenv-base:
     url: github:doot/devenv-base
-    flake: false
 imports:
   - devenv-base
 ```
 
 The default profile is `base`. Set `profile` to `python`, `rust`, `golang`, `javascript`, `py-rust` or `all` to enable additional tools.
 
-## Dependency updates
+## Shared dependency pins
 
-Each project pins the base and its dependencies in its own `devenv.lock`.
-Run `devenv update devenv-base` to pick up shared configuration changes, or `devenv update` to update all inputs.
+`flake.lock` pins nixpkgs, the devenv modules, git-hooks and rust-overlay.
+The input name `devenv-base` matters: the project URL replaces `path:.` in the shared YAML, so all four inputs follow the same flake in every project.
+
+To update the shared pins, run `nix flake update` and then `devenv update devenv-base` in this repository. Commit both lockfiles.
+
+In a consuming project, run `devenv update devenv-base` and commit `devenv.lock`.
+Projects on the same base revision share those pins. Update project-specific inputs separately with `devenv update <name>`.

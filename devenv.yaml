@@ -1,16 +1,14 @@
 # yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
 require_version: ">=2.5.0"
 inputs:
+  devenv-base:
+    url: path:.
   nixpkgs:
-    url: github:cachix/devenv-nixpkgs/rolling
+    follows: devenv-base/nixpkgs
+  devenv:
+    follows: devenv-base/devenv
   git-hooks:
-    url: github:cachix/git-hooks.nix
-    inputs:
-      nixpkgs:
-        follows: nixpkgs
+    follows: devenv-base/git-hooks
   rust-overlay:
-    url: github:oxalica/rust-overlay
-    inputs:
-      nixpkgs:
-        follows: nixpkgs
+    follows: devenv-base/rust-overlay
 profile: base
